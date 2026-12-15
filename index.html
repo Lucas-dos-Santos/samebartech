@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Samebar Tech | Agentes de IA, automações e sistemas sob medida</title>
 <meta name="description" content="A Samebar Tech cria agentes de IA, automações de processos, sistemas e treinamentos em IA para empresas que querem vender mais e trabalhar menos no manual. Fale com a equipe pelo WhatsApp.">
@@ -95,7 +96,7 @@ h1{font-size:clamp(2.6rem,6.6vw,5.3rem);font-weight:800;max-width:14ch;letter-sp
 .float b{display:block;font:700 .95rem Sora,sans-serif}
 .float small{color:var(--mu)}
 .float i{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:1.1rem;background:#38e8ff1a;border:1px solid #38e8ff55}
-.f1{right:6%;top:24%}.f2{right:28%;bottom:18%;animation-delay:-3s}
+.f1{right:5%;top:24%}.f2{right:5%;bottom:13%;animation-delay:-3s}
 @keyframes bob{50%{transform:translateY(-12px)}}
 @media(max-width:1000px){.float{display:none}}
 /* MARQUEE */
@@ -324,9 +325,48 @@ footer{border-top:1px solid var(--ln);padding:60px 0 calc(30px + env(safe-area-i
 .hq{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:var(--mu);font-size:.92rem;text-decoration:none}
 .hq b{color:var(--wa)}.hq:hover{color:var(--tx)}
 /* REVEAL */
-.rv{opacity:0;transform:translateY(36px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+.js .rv{opacity:0;transform:translateY(26px);filter:blur(6px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),filter .5s,outline-color .3s}
+.js #hero .w>*:not(.in):not(.bld),.js #hero .float:not(.in):not(.bld){opacity:0}
+.rv.bld{opacity:.6;transform:none;filter:blur(1.5px);outline:1px dashed #38e8ffcc;outline-offset:6px;border-radius:12px}
+.rv.in{opacity:1;transform:none;filter:none;outline-color:transparent}
+/* AGENTES MONTANDO A PÁGINA */
+.agl{position:fixed;inset:0;pointer-events:none;z-index:65;overflow:hidden}
+.ag{position:absolute;left:0;top:0;transition:transform var(--t,420ms) cubic-bezier(.55,0,.2,1),opacity .35s;will-change:transform;opacity:0}
+.ag svg{width:20px;height:20px;filter:drop-shadow(0 3px 6px #000a)}
+.ag span{position:absolute;left:15px;top:17px;font:700 .68rem Manrope,sans-serif;color:#02101f;padding:3px 9px;border-radius:4px 999px 999px 999px;white-space:nowrap;box-shadow:0 6px 16px #0007}
+.hud{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:66;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 14px;border-radius:999px;background:#060d1ef0;border:1px solid var(--ln2);backdrop-filter:blur(12px);box-shadow:var(--sh);font-size:.78rem;color:var(--mu);transition:padding .3s}
+.hud .av{display:flex;padding-left:4px}.hud .av i{width:12px;height:12px;border-radius:50%;margin-left:-4px;border:2px solid #060d1e}
+.hud b{color:var(--tx);font-weight:700;white-space:nowrap}
+.hb{width:84px;height:4px;border-radius:4px;background:var(--ln);overflow:hidden;flex:none}.hb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--bl),var(--cy));transition:width .3s}
+.hud button{background:none;border:1px solid var(--ln2);color:var(--tx);font:700 .74rem Manrope,sans-serif;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}.hud button:hover{border-color:var(--cy);color:var(--cy)}
+.hud.min .hb,.hud.min #hskip,.hud.min #hspd{display:none}
+@media(max-width:700px){.hud{bottom:calc(80px + env(safe-area-inset-bottom,0px));font-size:.72rem;gap:7px;padding:6px 6px 6px 10px}.hud .av,.hud #htour,.hb{display:none}}
+/* MASCOTE */
+.bot{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
+.bf{pointer-events:auto;width:72px;height:72px;border:0;background:none;cursor:pointer;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 10px 22px #38e8ff55);padding:0}
+.bf svg{width:100%;height:100%;overflow:visible}
+.bf .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
+.bf .ant{animation:pulse 2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bub{pointer-events:auto;max-width:270px;background:#0a1630f5;border:1px solid var(--ln2);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:.88rem;line-height:1.45;box-shadow:var(--sh);opacity:0;transform:translateY(10px) scale(.95);transform-origin:bottom left;transition:opacity .3s,transform .3s;margin-bottom:52px;visibility:hidden}
+.bub.on{opacity:1;transform:none;visibility:visible}
+.bub small{color:var(--cy);font-weight:700;margin-right:4px}
+.bub .ba{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.bub .bac button,.bub .bac a{font:700 .76rem Manrope,sans-serif;border:1px solid var(--ln2);background:none;color:var(--cy);border-radius:999px;padding:5px 11px;cursor:pointer;text-decoration:none}
+.bub .bac .pr{background:linear-gradient(120deg,var(--bl),var(--cy));color:#021022;border:0}
+@media(max-width:900px){.bot{display:none}}
+/* PALAVRA GIGANTE + FAIXA CINÉTICA */
+.gw{position:absolute;left:50%;top:13%;transform:translateX(-50%);font:800 clamp(5rem,17vw,16rem)/1 Sora,sans-serif;letter-spacing:-.05em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px #38e8ff26;background:linear-gradient(90deg,#2f6bff1a,#38e8ff0d 60%,transparent);-webkit-background-clip:text;background-clip:text;pointer-events:none;user-select:none;will-change:transform}
+.kin{overflow:hidden;padding:26px 0;border-block:1px solid var(--ln);background:var(--bg2);position:relative;z-index:1}
+.kt{white-space:nowrap;font:800 clamp(2.4rem,7vw,6rem)/1.05 Sora,sans-serif;letter-spacing:-.035em;will-change:transform}
+.kt span{margin-right:.35em}.kt .o{color:transparent;-webkit-text-stroke:1px #38e8ff99}.kt .s{color:var(--cy);font-size:.5em;vertical-align:middle}
+.en{color:var(--mu2);margin-right:2px}
+h1 em{background:linear-gradient(100deg,#6f9bff,var(--cy) 25%,#c9fbff 45%,var(--cy) 65%,#6f9bff);background-size:220% auto;-webkit-background-clip:text;background-clip:text;animation:sh 7s linear infinite}
+@keyframes sh{to{background-position:220% center}}
+.mbtn{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.fbuild{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px;padding:16px;border:1px dashed var(--ln2);border-radius:16px;color:var(--mu);font-size:.88rem;text-align:center}
+.fbuild button{background:none;border:1px solid var(--ln2);color:var(--cy);font:700 .8rem Manrope,sans-serif;border-radius:999px;padding:6px 14px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .rv,.js #hero .w>*,.js #hero .float{opacity:1!important;transform:none!important;filter:none!important}}
 </style>
 </head>
 <body>
@@ -350,6 +390,7 @@ footer{border-top:1px solid var(--ln);padding:60px 0 calc(30px + env(safe-area-i
 <header id="hero">
  <div class="glow" style="width:520px;height:520px;background:#2f6bff;right:-120px;top:-80px"></div>
  <div class="glow" style="width:380px;height:380px;background:#38e8ff;left:-160px;bottom:-60px;opacity:.25"></div>
+ <div class="gw" aria-hidden="true">AUTOMAÇÃO</div>
  <canvas id="c3d" aria-hidden="true"></canvas>
  <div class="float f1"><i>🤖</i><div><b>Lead qualificado</b><small>Agente respondeu em 3 segundos</small></div></div>
  <div class="float f2"><i>⚡</i><div><b>Pedido registrado</b><small>Sem digitação, sem planilha</small></div></div>
@@ -472,6 +513,8 @@ footer{border-top:1px solid var(--ln);padding:60px 0 calc(30px + env(safe-area-i
  </div>
 </div></section>
 
+<div class="kin" aria-hidden="true"><div class="kt" id="kt"></div></div>
+
 <!-- ML -->
 <section id="ml" style="padding-top:40px"><div class="w">
  <div class="rv"><span class="eyebrow">Machine learning</span><h2>Um modelo treinado para o <em>seu</em> atendimento.</h2>
@@ -553,11 +596,16 @@ footer{border-top:1px solid var(--ln);padding:60px 0 calc(30px + env(safe-area-i
   <div><h4>Empresa</h4><ul><li><a href="#processo">Como trabalhamos</a></li><li><a href="#treinamento">Treinamentos</a></li><li><a href="#planos">Formatos</a></li><li><a href="#faq">Dúvidas</a></li></ul></div>
   <div><h4>Contato</h4><ul><li><a href="https://wa.me/5518998040378" target="_blank" rel="noopener">WhatsApp (18) 99804-0378</a></li><li><a href="mailto:samebartech@gmail.com">samebartech@gmail.com</a></li><li><a href="https://www.instagram.com/samebartech/" target="_blank" rel="noopener">@samebartech</a></li></ul></div>
  </div>
+ <div class="fbuild">🤖 Esta página foi montada ao vivo por agentes de IA, do jeito que montamos automações para a sua empresa. <button type="button" id="fre">↻ Ver de novo</button></div>
  <div class="fb"><span>© <span id="yr">2026</span> Samebar Tech. Todos os direitos reservados.</span><span>Soluções em IA, sistemas inteligentes e automações.</span></div>
 </div></footer>
 
 <div class="mbar" id="mbar"><a class="btn wa" data-wa="barra" href="https://wa.me/5518998040378?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="#contato">Diagnóstico grátis</a></div>
 <a class="wf" id="wf" data-wa="flutuante" href="https://wa.me/5518998040378?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20saber%20mais." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><span>Fale com a gente 👋</span><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.4-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></i></a>
+
+<div class="agl" id="agl" aria-hidden="true"></div>
+<div class="hud" id="hud" role="group" aria-label="Agentes montando a página" hidden><span class="av" id="hav"></span><b id="hst">Agentes montando a página…</b><span class="hb"><i id="hbar"></i></span><button type="button" id="htour">Tour</button><button type="button" id="hspd" aria-label="Velocidade dos agentes"></button><button type="button" id="hskip">Pular</button><button type="button" id="hre" aria-label="Montar a página de novo">↻</button></div>
+<div class="bot" id="bot"><button type="button" class="bf" id="bfc" aria-label="Sami, assistente da Samebar: fazer um tour"><svg viewBox="0 0 64 64"><line x1="32" y1="7" x2="32" y2="15" stroke="#38e8ff" stroke-width="2"/><circle class="ant" cx="32" cy="6" r="3.2" fill="#38e8ff"/><rect x="4" y="27" width="6" height="12" rx="3" fill="#2f6bff"/><rect x="54" y="27" width="6" height="12" rx="3" fill="#2f6bff"/><rect x="10" y="15" width="44" height="34" rx="14" fill="#0e1f42" stroke="#38e8ff" stroke-width="2"/><rect x="16" y="23" width="32" height="17" rx="8.5" fill="#040914"/><g id="look"><g class="eyes"><circle cx="25" cy="31.5" r="3.3" fill="#38e8ff"/><circle cx="39" cy="31.5" r="3.3" fill="#38e8ff"/></g></g><rect x="22" y="51" width="20" height="8" rx="4" fill="#2f6bff"/></svg></button><div class="bub" id="bub" role="status" aria-live="polite"></div></div>
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -567,7 +615,7 @@ const nav=$('#nav'),mm=$('#mm'),mb=$('#mb');
 const setMenu=o=>{mm.classList.toggle('on',o);mb.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''};
 mb.onclick=()=>setMenu(true);$('#mx').onclick=()=>setMenu(false);mm.querySelectorAll('a').forEach(a=>a.onclick=()=>setMenu(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
-const onScroll=()=>{nav.classList.toggle('sc',scrollY>20);$('#pg').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'};
+const onScroll=()=>{nav.classList.toggle('sc',scrollY>20);para();$('#pg').style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%'};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 setTimeout(()=>{$('#wf').classList.add('hint');setTimeout(()=>$('#wf').classList.remove('hint'),4000)},6000);
 /* MEDIÇÃO: cole o código do Google Analytics 4 e/ou Meta Pixel no <head> e os eventos abaixo passam a ser registrados */
@@ -608,7 +656,7 @@ addEventListener('load',function(){
  let mx=0,my=0,sy=0;
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
  addEventListener('scroll',()=>sy=scrollY/innerHeight,{passive:true});
- function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const d=w>1000;G.position.x=d?2.6:0;G.scale.setScalar(d?1:.7);G.position.y=d?0:1.9;cv.style.opacity=d?1:.45}
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const d=w>1000;G.position.x=d?2.6:0;G.scale.setScalar(d?1:.7);G.position.y=d?0:2.5;cv.style.opacity=d?1:.3}
  addEventListener('resize',size);size();
  let vis=true;new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(cv);
  let t=0;(function loop(){requestAnimationFrame(loop);if(!vis)return;if(!RM)t+=.004;
@@ -713,10 +761,73 @@ addEventListener('pointermove',e=>{if(!dg)return;ry+=(e.clientX-lx)*.6;rx-=(e.cl
 (function f(){if(!dg&&!RM)ry+=.4;cu.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`;requestAnimationFrame(f)})();
 /* PLANOS -> FORM */
 $$('[data-sv]').forEach(a=>a.addEventListener('click',()=>{$('#sv').value=a.dataset.sv}));
-/* REVEAL */
-if(!RM){const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){const t=x.target;io.unobserve(t);setTimeout(()=>t.classList.add('in'),t._d||0)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
- let last=null,k=0;$$('.rv').forEach(t=>{const p=t.parentElement;k=p===last?k+1:0;last=p;t._d=Math.min(k,5)*80;io.observe(t)})}
-else $$('.rv').forEach(t=>t.classList.add('in'));
+/* PARALLAX: palavra gigante + faixa cinética */
+function para(){if(RM)return;var g=document.querySelector('.gw'),k=document.getElementById('kt');if(g&&scrollY<innerHeight*1.2)g.style.transform=`translate(-50%,${scrollY*.35}px)`;if(k){var r=k.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)k.style.transform=`translateX(${(r.top-innerHeight)*.45}px)`}}
+$('#kt').innerHTML=Array(3).fill('<span>Agentes de IA</span><span class="s">✦</span><span class="o">Automação</span><span class="s">✦</span><span>Machine learning</span><span class="s">✦</span><span class="o">Sistemas</span><span class="s">✦</span><span>Treinamentos</span><span class="s">✦</span>').join('');
+para();
+/* NUMERAÇÃO EDITORIAL DAS SEÇÕES */
+$$('main section').forEach((sc,i)=>{const e=sc.querySelector('.eyebrow');if(e)e.insertAdjacentHTML('afterbegin',`<span class="en">${String(i+1).padStart(2,'0')} /</span> `)});
+/* BOTÕES MAGNÉTICOS */
+if(!RM&&matchMedia('(hover:hover)').matches)$$('.btn:not(.sm)').forEach(b=>{b.classList.add('mbtn');b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.16}px,${(e.clientY-r.top-r.height/2)*.3}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* ===== AGENTES MONTANDO A PÁGINA ===== */
+$$('#hero .w>*,#hero .float').forEach(e=>e.classList.add('rv'));
+const AGS=[['Design','#38e8ff'],['Copy','#5af0b0'],['Código','#a78bfa'],['Dados','#ffb454'],['UX','#f472b6'],['SEO','#6f9bff'],['QA','#ff6b7a'],['Deploy','#facc15']].slice(0,innerWidth<700?4:8);
+const hud=$('#hud'),hst=$('#hst'),hbar=$('#hbar');
+let layers=$$('.rv'),speed=innerWidth<700?2:1,done=0,instant=false,gen=0,idleT=null,finale=false;
+layers.filter(e=>!e.getClientRects().length).forEach(e=>{e.classList.add('in');e._done=1});
+layers=layers.filter(e=>!e._done);
+const total=layers.length;
+const task=el=>{if(el.matches('h1,h2')||el.querySelector('h2'))return 'escrevendo título';if(el.matches('.row,.btn,.hq'))return 'ligando botões';if(el.matches('.plan'))return 'precificando plano';if(el.matches('.card'))return 'montando card';if(el.matches('.step'))return 'conectando etapa';if(el.matches('form,.sim,.roi,.ml,.trk,.tm'))return 'configurando interação';if(el.matches('.float'))return 'renderizando';if(el.matches('.chk,ul,.trust'))return 'listando itens';if(el.matches('p,.pill'))return 'redigindo texto';return 'ajustando layout'};
+const pool=AGS.map(([n,c],i)=>{const d=document.createElement('div');d.className='ag';d.innerHTML=`<svg viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 1.8L9.6 20z" fill="${c}" stroke="#02101f" stroke-width="1.4" stroke-linejoin="round"/></svg><span style="background:${c}"></span>`;$('#agl').append(d);const a={el:d,tag:d.querySelector('span'),name:n,busy:0,idle:null};park(a,true);return a});
+$('#hav').innerHTML=AGS.map(a=>`<i style="background:${a[1]}"></i>`).join('');
+function park(a,now){const x=innerWidth/2-60+Math.random()*120,y=innerHeight-40;if(now)a.el.style.transition='none';a.el.style.transform=`translate(${x}px,${y}px)`;a.el.style.opacity=0;if(now){a.el.offsetWidth;a.el.style.transition=''}}
+function setHud(){const busy=pool.filter(a=>a.busy).length;hbar.style.width=(done/total*100)+'%';
+ if(done>=total){hst.textContent=`✓ Página montada por ${AGS.length} agentes`;hud.classList.add('min');if(!finale){finale=true;setTimeout(()=>say(`Pronto! <b>${total} camadas</b> montadas por ${AGS.length} agentes. É assim que automatizamos a operação da sua empresa.`,[['Quero isso →','#contato',1]]),600)}}
+ else if(busy||queue.length){hst.textContent=`${AGS.length} agentes · ${done}/${total} camadas`;hud.classList.remove('min');clearTimeout(idleT)}
+ else{clearTimeout(idleT);idleT=setTimeout(()=>{hst.textContent=`${done}/${total} · role para continuar`;hud.classList.add('min')},1800)}}
+const queue=[];
+function finish(el){if(el._done)return;el._done=1;el.classList.remove('bld');el.classList.add('in');done++;const g=gen;setTimeout(()=>{if(g===gen)el.classList.remove('rv')},700);setHud()}
+function enqueue(el){if(el._q||el._done)return;el._q=1;if(instant)return finish(el);const g0=gen;setTimeout(()=>{if(g0===gen)finish(el)},1500);queue.push(el);while(queue.length>12)finish(queue.shift());pump()}
+function pump(){for(const a of pool){while(queue.length&&queue[0]._done)queue.shift();if(!queue.length)break;if(!a.busy)work(a,queue.shift())}setHud()}
+function work(a,el){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight){finish(el);return pump()}
+ a.busy=1;clearTimeout(a.idle);const g=gen,T=Math.round(430/speed);
+ const x=Math.max(6,Math.min(innerWidth-170,r.left+Math.min(r.width*.3,140)+Math.random()*24)),y=Math.max(6,Math.min(innerHeight-60,r.top+Math.min(r.height*.35,36)));
+ a.tag.textContent=`${a.name} · ${task(el)}`;a.el.style.setProperty('--t',T+'ms');a.el.style.opacity=1;a.el.style.transform=`translate(${x}px,${y}px)`;
+ setTimeout(()=>{if(g!==gen){a.busy=0;return}if(!el._done)el.classList.add('bld');setTimeout(()=>{a.busy=0;if(g!==gen)return;finish(el);a.idle=setTimeout(()=>park(a),900);pump()},Math.round(320/speed))},T)}
+let io;
+function startBuild(){if(!window.IntersectionObserver)return skipAll();io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){io.unobserve(x.target);enqueue(x.target)}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});layers.forEach(e=>{if(e.closest('#hero')&&scrollY<innerHeight*.6)enqueue(e);else io.observe(e)})}
+function skipAll(){instant=true;queue.splice(0).forEach(finish);layers.forEach(finish);pool.forEach(a=>park(a))}
+function replay(){gen++;instant=false;finale=false;done=0;queue.length=0;io&&io.disconnect();pool.forEach(a=>{a.busy=0;park(a,true)});
+ layers.forEach(e=>{e._q=0;e._done=0;e.classList.remove('in','bld');e.classList.add('rv')});document.documentElement.style.scrollBehavior='auto';scrollTo(0,0);document.documentElement.style.scrollBehavior='';setHud();setTimeout(startBuild,60)}
+if(RM){layers.forEach(e=>e.classList.add('in'))}
+else{hud.hidden=false;$('#hspd').textContent=speed+'×';setHud();startBuild();
+ $('#hspd').onclick=e=>{speed=speed>=4?1:speed*2;e.currentTarget.textContent=speed+'×'};
+ $('#hskip').onclick=skipAll;$('#hre').onclick=replay;$('#fre').onclick=replay;
+ addEventListener('resize',()=>pool.forEach(a=>!a.busy&&park(a,true)))}
+if(RM)$('#fre').onclick=()=>scrollTo(0,0);
+
+/* ===== SAMI: MASCOTE + TOUR ===== */
+const bub=$('#bub'),desk=matchMedia('(min-width:901px)').matches&&!RM;let bubT=null,tourT=null,tourI=0,touring=false;
+function say(html,acts=[],sticky=false){if(!desk)return;clearTimeout(bubT);bub.innerHTML=html+(acts.length?'<div class="bac"></div>':'');
+ const ba=bub.querySelector('.bac');acts.forEach(([t,f,pr])=>{let b;if(typeof f==='string'){b=document.createElement('a');b.href=f;if(f.startsWith('http')){b.target='_blank';b.rel='noopener'}b.onclick=()=>{hide();track('sami_clique',{acao:t})}}else{b=document.createElement('button');b.type='button';b.onclick=()=>{f?f():hide()}}if(pr)b.className='pr';b.textContent=t;ba.append(b)});
+ bub.classList.add('on');if(!sticky)bubT=setTimeout(hide,8000)}
+function hide(){bub.classList.remove('on')}
+const TOUR=[['hero','Oi! Eu sou o <b>Sami</b>, agente da Samebar. Vou te mostrar o site em 40 segundos.'],['problema','Primeiro: você se reconhece em alguma dessas dores?'],['roi','Aqui você descobre quanto o trabalho manual custa. Mexa nos controles!'],['servicos','Isso é o que construímos para resolver.'],['processo','Nosso método: você sabe prazo e investimento antes de começar.'],['simulador','Escolha seu segmento e veja ideias prontas para o seu negócio.'],['lab','Demonstrações funcionando. Esse chat é um agente como eu!'],['planos','Três formas de começar. Todas com diagnóstico gratuito.'],['contato','Gostou? Leva menos de 1 minuto e a resposta chega no WhatsApp.']];
+function tourStep(){if(tourI>=TOUR.length){stopTour();say('Fim do tour! Quer conversar com a equipe agora?',[['Falar no WhatsApp','https://wa.me/5518998040378?text=Ol%C3%A1!%20Fiz%20o%20tour%20do%20site%20e%20quero%20conversar.',1],['Fechar',null]],true);return}
+ const [id,msg]=TOUR[tourI],sec=document.getElementById(id);scrollTo({top:id==='hero'?0:sec.offsetTop-70,behavior:'smooth'});
+ say(`<small>${tourI+1}/${TOUR.length}</small>${msg}`,[['Parar tour',stopTour]],true);tourI++;tourT=setTimeout(tourStep,5200)}
+function startTour(){if(!desk)return;skipAll();touring=true;tourI=0;clearTimeout(tourT);track('tour_inicio');tourStep()}
+function stopTour(){touring=false;clearTimeout(tourT);hide()}
+$('#bfc').onclick=()=>touring?stopTour():startTour();$('#htour').onclick=startTour;
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,()=>{if(touring&&tourI>1)stopTour()},{passive:true}));
+if(desk){
+ setTimeout(()=>{if(!touring&&scrollY<200)say('Oi! Eu sou o <b>Sami</b> 👋 Agentes de IA acabaram de montar esta página na sua frente. Quer um tour rápido?',[['Fazer tour',startTour,1],['Agora não',null]])},4200);
+ const TIPS={roi:'Mexa nos controles e veja quanto sua empresa pode economizar 👇',simulador:'Escolha seu segmento: eu separo as melhores ideias pra você.',lab:'Esse chat é um agente como eu atendendo um cliente. Rápido, né?',planos:'Todo projeto começa com um diagnóstico gratuito, sem compromisso.',contato:'Leva menos de 1 minuto. A resposta chega em até 24h no WhatsApp.'};
+ const tio=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting&&!touring){tio.unobserve(x.target);say(TIPS[x.target.id])}}),{threshold:.45});
+ Object.keys(TIPS).forEach(id=>tio.observe(document.getElementById(id)));
+ const look=$('#look'),bf=$('#bfc');addEventListener('pointermove',e=>{const r=bf.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),d=Math.hypot(dx,dy)||1;look.setAttribute('transform',`translate(${dx/d*2.6} ${dy/d*2})`)});
+}
 /* FORM */
 const sts=$$('.st'),dots=$$('.dots i');
 const go=n=>{sts.forEach((s,i)=>s.classList.toggle('on',i===n));dots.forEach((d,i)=>d.classList.toggle('on',i<=n));const f=sts[n].querySelector('input,select,textarea');f&&f.focus({preventScroll:true})};
