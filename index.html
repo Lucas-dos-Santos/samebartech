@@ -341,6 +341,15 @@ footer{border-top:1px solid var(--ln);padding:60px 0 calc(30px + env(safe-area-i
 .hud button{background:none;border:1px solid var(--ln2);color:var(--tx);font:700 .74rem Manrope,sans-serif;border-radius:999px;padding:5px 10px;cursor:pointer;white-space:nowrap}.hud button:hover{border-color:var(--cy);color:var(--cy)}
 .hud.min .hb,.hud.min #hskip,.hud.min #hspd{display:none}
 @media(max-width:700px){.hud{bottom:calc(80px + env(safe-area-inset-bottom,0px));font-size:.72rem;gap:7px;padding:6px 6px 6px 10px}.hud .av,.hud #htour,.hb{display:none}}
+/* CENAS 3D */
+.bg3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.6;-webkit-mask-image:radial-gradient(ellipse at center,#000 35%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 35%,transparent 78%)}
+#processo>.w,#stack>.w{position:relative;z-index:1}
+.h3d{position:absolute;right:1%;top:0;width:340px;height:330px;pointer-events:none}
+.b3d{display:block;width:100%;height:190px;margin:-18px 0 4px}
+.fw3{position:relative}
+.r3d{display:block;width:260px;height:210px;margin:-30px auto -52px;position:relative;z-index:1;pointer-events:none}
+.fw3 form{position:relative;z-index:2}
+@media(max-width:900px){.h3d{display:none}.r3d{margin-top:-10px}}
 /* MASCOTE */
 .bot{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:44;display:flex;align-items:flex-end;gap:8px;pointer-events:none}
 .bf{pointer-events:auto;width:72px;height:72px;border:0;background:none;cursor:pointer;animation:bob 5s ease-in-out infinite;filter:drop-shadow(0 10px 22px #38e8ff55);padding:0}
@@ -438,6 +447,7 @@ h1 em{background:linear-gradient(100deg,#6f9bff,var(--cy) 25%,#c9fbff 45%,var(--
    <div class="sl"><label for="ra">Quanto dá para automatizar <b id="rav"></b></label><input type="range" id="ra" min="20" max="80" step="5" value="50"></div>
   </div>
   <div class="rs" aria-live="polite">
+   <canvas id="b3d" class="b3d" aria-hidden="true"></canvas>
    <span class="k">Você poderia economizar até</span>
    <span class="v" id="rm">R$ 0</span>
    <span style="color:var(--mu)">por mês</span>
@@ -463,7 +473,7 @@ h1 em{background:linear-gradient(100deg,#6f9bff,var(--cy) 25%,#c9fbff 45%,var(--
 </div></section>
 
 <!-- PROCESSO -->
-<section id="processo"><div class="w">
+<section id="processo"><canvas id="n3d" class="bg3d" aria-hidden="true"></canvas><div class="w">
  <div class="center rv"><span class="eyebrow">Como trabalhamos</span><h2>Do diagnóstico ao <em>resultado</em> em quatro etapas.</h2><p class="lead">Um método simples e transparente: você sabe o que vai receber, quando e quanto custa antes de começar.</p></div>
  <div class="steps">
   <div class="step rv"><div class="n">01</div><h3>Diagnóstico gratuito</h3><p>Uma conversa para mapear onde sua operação perde mais tempo e dinheiro.</p><small>Sem custo</small></div>
@@ -530,7 +540,7 @@ h1 em{background:linear-gradient(100deg,#6f9bff,var(--cy) 25%,#c9fbff 45%,var(--
 </div></section>
 
 <!-- AGENTES -->
-<section id="stack" style="padding-top:40px"><div class="w">
+<section id="stack" style="padding-top:40px"><canvas id="h3d" class="h3d" aria-hidden="true"></canvas><div class="w">
  <div class="rv"><span class="eyebrow">Fronteira da IA</span><h2>O que há de mais novo em <em>agentes de IA</em>.</h2><p class="lead">Acompanhamos a evolução de perto e levamos para produção apenas o que já está maduro e seguro.</p></div>
  <div class="grid g3" id="ag"></div>
 </div></section>
@@ -578,13 +588,13 @@ h1 em{background:linear-gradient(100deg,#6f9bff,var(--cy) 25%,#c9fbff 45%,var(--
     <a href="mailto:samebartech@gmail.com"><i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></i><span><b>E-mail</b><small>samebartech@gmail.com</small></span></a>
    </div>
   </div>
-  <form id="f" novalidate>
+  <div class="fw3"><canvas id="r3d" class="r3d" aria-hidden="true"></canvas><form id="f" novalidate>
    <h3>Solicitar diagnóstico</h3><p class="sub">Leva menos de um minuto.</p>
    <div class="dots"><i class="on"></i><i></i><i></i></div>
    <div class="st on"><label>Seu nome<input type="text" id="nm" autocomplete="name" required></label><label>Empresa ou segmento<input type="text" id="ep" autocomplete="organization"></label><button type="button" class="btn" data-n="1">Continuar →</button></div>
    <div class="st"><label>O que você quer resolver?<select id="sv"><option>Agente de IA</option><option>Automação de processos</option><option>Site, sistema ou aplicativo</option><option>Dados e machine learning</option><option>Treinamento e consultoria</option></select></label><label>Conte em uma frase<textarea id="ms" rows="3" placeholder="Ex.: perco muito tempo respondendo as mesmas perguntas no WhatsApp"></textarea></label><div class="fr"><button type="button" class="back" data-n="0">← Voltar</button><button type="button" class="btn" data-n="2">Continuar →</button></div></div>
    <div class="st"><label>Seu WhatsApp<input type="tel" id="tl" autocomplete="tel" placeholder="(00) 00000-0000"></label><div class="fr"><button type="button" class="btn wa" id="wa">Enviar pelo WhatsApp</button></div><button type="button" class="back" data-n="1">← Voltar</button><p class="priv">Seus dados são usados apenas para retornarmos o contato.</p></div>
-  </form>
+  </form></div>
  </div>
 </div></section>
 </main>
@@ -629,7 +639,7 @@ const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFr
 function roi(){const p=+$('#rp').value,h=+$('#rh').value,c=+$('#rc').value,a=+$('#ra').value;
  $('#rpv').textContent=p;$('#rhv').textContent=h+'h';$('#rcv').textContent=brl(c);$('#rav').textContent=a+'%';
  const hm=p*h*4.33*a/100,m=hm*c;
- $('#rm').textContent=brl(m);$('#ry').textContent=brl(m*12)+' por ano';
+ $('#rm').textContent=brl(m);setRoi3d(m);$('#ry').textContent=brl(m*12)+' por ano';
  $('#rhs').textContent=`São cerca de ${Math.round(hm).toLocaleString('pt-BR')} horas por mês que sua equipe poderia usar para vender e atender melhor.`;
  return {p,h,c,a,m}}
 ['#rp','#rh','#rc','#ra'].forEach(s=>$(s).addEventListener('input',roi));roi();
@@ -839,6 +849,58 @@ $('#wa').onclick=()=>{const tl=$('#tl');if(tl.value.replace(/\D/g,'').length<10)
  const m=`Olá! Sou ${$('#nm').value.trim()}${ep?` (${ep})`:''}.\nInteresse: ${$('#sv').value}.${ms?`\n${ms}`:''}\nMeu WhatsApp: ${tl.value}${UTM?`\n(Origem: ${UTM})`:''}`;
  track('lead_formulario',{servico:$('#sv').value});
  open('https://wa.me/'+WA+'?text='+encodeURIComponent(m),'_blank')};
+/* ===== CENAS 3D ANIMADAS ===== */
+function setRoi3d(m){var H=Math.min(4.8,.8+Math.log10(1+m)*.95);window.__roiT=Array.from({length:12},(_,i)=>H*(i+1)/12)}
+function mk3d(cv,init){if(!window.THREE||!cv||!cv.getClientRects().length)return;
+ const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(40,1,.1,100),st={R,S,C,t:0,mx:0,my:0,vis:false,raf:0};
+ const tick=init(st)||(()=>{});
+ const size=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();tick(st);R.render(S,C)};
+ window.ResizeObserver?new ResizeObserver(size).observe(cv):addEventListener('resize',size);size();
+ addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();st.mx=Math.max(-1.5,Math.min(1.5,((e.clientX-r.left)/r.width-.5)*2));st.my=Math.max(-1.5,Math.min(1.5,((e.clientY-r.top)/r.height-.5)*2))},{passive:true});
+ function loop(){if(!st.vis||RM){st.raf=0;return}st.raf=requestAnimationFrame(loop);st.t+=1/60;tick(st);R.render(S,C)}
+ new IntersectionObserver(es=>{st.vis=es[0].isIntersecting;if(st.vis&&!st.raf)loop()},{rootMargin:'80px'}).observe(cv);
+ return st}
+const lights=(S,k=1)=>{S.add(new THREE.AmbientLight(0x7f95ff,.55*k));const d=new THREE.DirectionalLight(0xffffff,.95*k);d.position.set(2,4,6);S.add(d);const p=new THREE.PointLight(0x38e8ff,1.4*k,18);p.position.set(-3,2,4);S.add(p)};
+addEventListener('load',()=>{if(!window.THREE)return;
+ /* 1. Rede de agentes conectados (Como trabalhamos) */
+ mk3d($('#n3d'),st=>{const {S,C}=st;C.position.z=15;const N=innerWidth<700?24:46,P=[];
+  for(let i=0;i<N;i++)P.push(new THREE.Vector3((Math.random()-.5)*24,(Math.random()-.5)*9,(Math.random()-.5)*7));
+  const g=new THREE.Group();S.add(g);const ng=new THREE.SphereGeometry(.1,12,12),nm=new THREE.MeshBasicMaterial({color:0x38e8ff}),hm=new THREE.MeshBasicMaterial({color:0x38e8ff,transparent:true,opacity:.18});
+  P.forEach((p,i)=>{const m=new THREE.Mesh(ng,nm);m.position.copy(p);g.add(m);if(i%5===0){const h=new THREE.Mesh(new THREE.SphereGeometry(.32,16,16),hm);h.position.copy(p);g.add(h)}});
+  const E=[],pos=[];for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(P[i].distanceTo(P[j])<4.4){E.push([i,j]);pos.push(P[i].x,P[i].y,P[i].z,P[j].x,P[j].y,P[j].z)}
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x2f6bff,transparent:true,opacity:.4})));
+  const pm=new THREE.MeshBasicMaterial({color:0x5af0b0}),pg=new THREE.SphereGeometry(.13,10,10),pulses=[];
+  if(E.length)for(let k=0;k<16;k++){const m=new THREE.Mesh(pg,pm);g.add(m);pulses.push({m,e:E[Math.random()*E.length|0],u:Math.random(),v:.006+Math.random()*.01})}
+  return s=>{g.rotation.y=Math.sin(s.t*.15)*.4+s.mx*.12;g.rotation.x=s.my*.06;pulses.forEach(p=>{p.u+=p.v;if(p.u>1){p.u=0;p.e=E[Math.random()*E.length|0]}p.m.position.lerpVectors(P[p.e[0]],P[p.e[1]],p.u)})}});
+ /* 2. Hélice de dados (Agentes de IA) */
+ mk3d($('#h3d'),st=>{const {S,C}=st;C.position.z=13;const g=new THREE.Group();S.add(g);lights(S);
+  const sg=new THREE.SphereGeometry(.2,16,16),mA=new THREE.MeshStandardMaterial({color:0x38e8ff,emissive:0x0b5866,metalness:.3,roughness:.3}),mB=new THREE.MeshStandardMaterial({color:0xa78bfa,emissive:0x2e1f66,metalness:.3,roughness:.3}),rung=[];
+  for(let i=0;i<44;i++){const y=(i/44-.5)*10,an=i*.42,x=Math.cos(an)*1.7,z=Math.sin(an)*1.7;const a=new THREE.Mesh(sg,mA),b=new THREE.Mesh(sg,mB);a.position.set(x,y,z);b.position.set(-x,y,-z);g.add(a,b);if(i%2===0)rung.push(x,y,z,-x,y,-z)}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rung,3));g.add(new THREE.LineSegments(rg,new THREE.LineBasicMaterial({color:0x2f6bff,transparent:true,opacity:.5})));g.rotation.z=.45;
+  return s=>{g.rotation.y=s.t*.55+s.mx*.3;g.position.y=Math.sin(s.t*.8)*.25}});
+ /* 3. Barras 3D + moeda (Calculadora) */
+ mk3d($('#b3d'),st=>{const {S,C}=st;lights(S,1.1);const g=new THREE.Group();S.add(g);const bars=[];
+  for(let i=0;i<12;i++){const last=i===11,geo=new THREE.BoxGeometry(.62,1,.62);geo.translate(0,.5,0);const m=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({color:last?0x5af0b0:0x2f6bff,emissive:last?0x0d4a35:0x0a1d55,metalness:.35,roughness:.3}));m.position.x=i-5.5;m.scale.y=.02;g.add(m);bars.push(m)}
+  const grid=new THREE.GridHelper(14,14,0x244384,0x1a3160);g.add(grid);
+  const coin=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.14,40),new THREE.MeshStandardMaterial({color:0xffc94d,metalness:.85,roughness:.22,emissive:0x3a2800}));coin.rotation.x=Math.PI/2;g.add(coin);
+  return s=>{const T=window.__roiT||[];bars.forEach((b,i)=>{b.scale.y+=((T[i]||.05)-b.scale.y)*(RM?1:.07)});coin.position.set(5.5,bars[11].scale.y+.9+Math.sin(s.t*2.2)*.15,0);coin.rotation.z=s.t*2.4;
+   C.position.set(Math.sin(s.t*.35)*1.5+s.mx*.5,3.6,8.6);C.lookAt(0,1.7,0)}});
+ /* 4. Robô Sami em 3D (Contato) */
+ mk3d($('#r3d'),st=>{const {S,C}=st;C.position.set(0,.35,7.4);lights(S,1.1);const g=new THREE.Group();S.add(g);
+  const body=new THREE.MeshStandardMaterial({color:0x163063,metalness:.45,roughness:.28,emissive:0x061033}),glow=new THREE.MeshBasicMaterial({color:0x38e8ff}),blue=new THREE.MeshStandardMaterial({color:0x2f6bff,metalness:.5,roughness:.3,emissive:0x0a1d55});
+  const head=new THREE.Mesh(new THREE.SphereGeometry(1.25,48,48),body);head.scale.set(1.35,1,1.05);g.add(head);
+  const visor=new THREE.Mesh(new THREE.SphereGeometry(1,48,48),new THREE.MeshStandardMaterial({color:0x02050d,metalness:.9,roughness:.12}));visor.scale.set(1.3,.62,.55);visor.position.set(0,.05,.78);g.add(visor);
+  const eyes=[-.48,.48].map(x=>{const e=new THREE.Mesh(new THREE.SphereGeometry(.17,24,24),glow);e.scale.set(1,1.25,.5);e.position.set(x,.1,1.36);g.add(e);return e});
+  const smile=new THREE.Mesh(new THREE.TorusGeometry(.26,.035,8,24,Math.PI),glow);smile.rotation.z=Math.PI;smile.position.set(0,-.22,1.31);g.add(smile);
+  const ant=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.6,12),body);ant.position.y=1.45;g.add(ant);const tip=new THREE.Mesh(new THREE.SphereGeometry(.15,20,20),new THREE.MeshBasicMaterial({color:0x38e8ff}));tip.position.y=1.8;g.add(tip);
+  [-1,1].forEach(sx=>{const ear=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.3,32),blue);ear.rotation.z=Math.PI/2;ear.position.x=sx*1.72;g.add(ear)});
+  const torso=new THREE.Mesh(new THREE.SphereGeometry(1.1,32,32),body);torso.scale.set(1.25,.85,.9);torso.position.y=-1.95;g.add(torso);
+  const hands=[-1,1].map(sx=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.34,24,24),blue);h.position.set(sx*1.55,-1.55,.7);g.add(h);return h});
+  return s=>{g.rotation.y+=(s.mx*.55-g.rotation.y)*.08;g.rotation.x+=(s.my*.22-g.rotation.x)*.08;g.position.y=Math.sin(s.t*1.6)*.1;
+   const b=(s.t%3.6)<.13?.12:1;eyes.forEach(e=>e.scale.y=1.25*b);tip.material.color.setHSL(.52,1,.55+Math.sin(s.t*4)*.15);
+   hands[1].position.y=-1.55+Math.max(0,Math.sin(s.t*3))*.25*((s.t%8)<2.5?1:0)}});
+});
 </script>
 </body>
 </html>
